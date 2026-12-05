@@ -378,7 +378,7 @@ analysis) or formally (belonging to some intractable complexity class).
 greedy extension method can be automated using ATPs or SAT solvers. State explicitly
 whether this automation was implemented as part of the project, and whether a Lean
 tactic or external program for it exists.
-\response{\todo}
+\response{\done\ This automation was implemented as an external program, \path{equational_theories/Generated/Greedy/src/forcer.py}, which uses Vampire to search for rules resolving collisions and records the resulting rule sets in \path{data/forcing_rules/}. A companion script, \path{forcer_leanify.py}, converts a completed rule set and Vampire's proofs into Lean code (the files in \path{equational_theories/Generated/Greedy/}), using tactics defined in \path{equational_theories/Superposition.lean} to replay Vampire's superposition and resolution steps. There is no Lean tactic that performs the search itself. The text now states this explicitly.}
 
 \item (Remark~6.5, p.~35, line~7) The remark observes that matching invariants can come
 from other algebras with a larger signature. State whether such matching invariants
