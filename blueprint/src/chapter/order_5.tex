@@ -6,12 +6,11 @@ In this chapter we report partial results of a classification of laws of order 5
 This work is also discussed in \href{https://leanprover.zulipchat.com/#narrow/channel/458659-Equational/topic/Some.20results.20from.20order.205/near/482118667}{this Zulip thread} with results saved on \href{https://github.com/vlad902/equational_theories/tree/order5}{this git branch}.
 
 There are 57,882 equations of order 5 (not including the 4,694 equations of order $\le 4$).
-The following counts incorporate the original classification and the update for four dual pairs described below. They do not attempt to account for all subsequent results.
 \begin{itemize}
   \item 19,392 (33.5\%) admit only trivial models.
   \item 38,360 (66.2\%) have known satisfying finite models (and hence, also infinite models).
-  \item 114 allow only trivial finite models. Of these, 18 are classified as Austin laws here; the infinite-model status of the other 96 is not updated in this chapter.
-  \item In 16 cases the finite-model status is not updated here.
+  \item 114 allow only trivial finite models. Of these, 18 are Austin laws; for the other 96, no infinite models are recorded here.
+  \item In 16 cases the existence of nontrivial finite models is not settled by this classification.
 \end{itemize}
 
 Of the equations with known satisfying finite models, a few had a minimum satisfying model size of order 17 (the largest minimum satisfying model size in order $\le 4$ is 7.) One equation was found with a satisfying model of order 26, but the smaller orders were not exhaustively searched so it cannot be established that the order is minimal.
@@ -22,9 +21,8 @@ In the original classification, 106 equations were found that admitted only triv
 Hence, they must be Austin laws.
 The set of 10 Austin laws includes \Equareffull{28770}, an Austin law established in \cite{Kisielewicz2}.
 Note that Vampire's decision procedure also establishes that all 10 Austin laws are inequivalent to each other.
-Four further dual pairs, $(21714,24200)$, $(21864,24199)$, $(21865,24197)$ and $(21866,24201)$, from the original table of equations with unknown finite-model status are also Austin laws.
-Proofs of both parts are given in the preprints of El Khatibi El Hanana~\cite{ElKhatibiFinite2026,ElKhatibiInfinite2026}, with supplementary Lean certificates.
-The original ten laws and these eight additional laws are listed in \Cref{table1}.
+Proofs for eight further Austin laws can be found in \cite{ElKhatibiFinite2026,ElKhatibiInfinite2026}.
+These 18 laws are listed in \Cref{table1}.
 
 \begin{table}[h]
 \begin{tabular}{|c|c|}
@@ -39,12 +37,12 @@ $x = (y \op (z \op x)) \op (x \op (x \op y))$ (21864) & $x = ((y \op x) \op x) \
 $x = (y \op (z \op x)) \op (x \op (x \op z))$ (21865) & $x = ((y \op x) \op x) \op ((x \op y) \op z)$ (24197) \\ \hline
 $x = (y \op (z \op x)) \op (x \op (x \op w))$ (21866) & $x = ((y \op x) \op x) \op ((x \op z) \op w)$ (24201) \\ \hline
 \end{tabular}
-\caption{Austin laws recorded in this chapter}
+\caption{Austin laws}
 \label{table1}
 \end{table}
 
-Of the 96 remaining equations in the original classification, Vampire did not establish any implications between equations in this set. No effort was made in that study to build infinite models for these equations.
-This set includes \Equareffull{5093}, another equation mentioned in \cite{Kisielewicz2} as having only trivial finite models, whose infinite-model status was unknown in the original classification.
+Of the 96 remaining equations, Vampire did not establish any implications between equations in this set. No effort was made in the original study to build infinite models for these equations.
+This set includes \Equareffull{5093}, another equation mentioned in \cite{Kisielewicz2} as having only trivial finite models.
 These laws are listed in \Cref{table2}.
 
 \begin{table}[h]
@@ -99,13 +97,13 @@ $x = (y \op y) \op (x \op ((x \op z) \op z))$ (18212) & $x = ((y \op (y \op x)) 
 $x = (y \op y) \op ((x \op (x \op z)) \op z)$ (19966) & $x = (y \op ((y \op x) \op x)) \op (z \op z)$ (26105) \\ \hline
 $x = (y \op (y \op x)) \op ((z \op z) \op z)$ (22619) & $x = (y \op (y \op y)) \op ((x \op z) \op z)$ (22634) \\ \hline
 \end{tabular}
-\caption{Trivial finite models, infinite-model status not updated here}
+\caption{Trivial finite models, infinite models not recorded here}
 \label{table2}
 \end{table}
 
-\subsection{Equations with finite-model status not updated here}
+\subsection{Remaining unclassified equations}
 
-Of the 24 equations with unknown finite-model status in the original classification, eight have been moved to the Austin-law table above. The status of the remaining 16 (8 modulo duality) is not updated here.
+For 16 equations (8 modulo duality), this classification does not establish whether nontrivial finite models exist.
 For one equation, Equation 17260 below, Vampire's decision procedure indicates that it admits nontrivial models, though it is unclear whether it admits nontrivial finite models.
 These laws are listed in \Cref{table3}.
 
@@ -121,6 +119,6 @@ $x = (y \op (x \op x)) \op ((x \op z) \op z)$ (22446) & $x = (y \op (y \op x)) \
 $x = ((y \op x) \op x) \op (z \op (x \op z))$ (23337) & $x = ((y \op x) \op y) \op (x \op (x \op z))$ (23354) \\ \hline
 $x = ((y \op x) \op y) \op (x \op (y \op z))$ (23357) & $x = ((y \op z) \op x) \op (z \op (x \op z))$ (23653) \\ \hline
 \end{tabular}
-\caption{Finite-model status not updated here}
+\caption{Finite-model status undetermined in this classification}
 \label{table3}
 \end{table}
