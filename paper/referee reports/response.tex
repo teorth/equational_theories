@@ -285,7 +285,13 @@ because of its known soundness issues, but the referee would like to see how muc
 \texttt{native\_decide} would have sped up the counterexample computations of
 Figures~5 and~6 relative to \texttt{decide} and \texttt{decideFin!}, ideally with a
 build-time comparison.
-\response{\todo}
+\response{\done\ A build-time comparison is now included after \texttt{decideFin!} is
+introduced. To the authors' surprise, \texttt{native\_decide} was actually slower than
+\texttt{decideFin!}. In retrospect, this makes sense since more than half of all
+counterexamples are of order 4 or less and approximately $94\%$ are of order 7 or less.
+At these small orders, the overhead of typeclass synthesis and compiling to native code
+outweighs the speed benefit that native code offers. For the 14 finite counterexamples
+of order 17 or above, \texttt{native\_decide} was approximately $6\times$ faster in aggregate.}
 
 \item Consider whether the external reconstruction of the 22M implication matrix could
 instead be validated inside a proof assistant using native computation, and in
