@@ -57,7 +57,7 @@ permissions:
 
 jobs:
   build_project:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # docgen-action pins a ruby/setup-ruby too old for ubuntu-26.04
     name: Build project
     steps:
       - name: Cleanup to free disk space
