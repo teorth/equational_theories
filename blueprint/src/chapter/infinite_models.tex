@@ -67,7 +67,7 @@ for $z \neq 3^y, 2^{3^y}$.  All other assignments of $\op$ may be made almost ar
 
 In that paper a computer search was also used to show that no law of order four or less is an Austin law.
 
-An open question is whether \Equareffull{5093} is an Austin law.  We have the following partial result from \cite{Kisielewicz2}:
+Kisielewicz \cite{Kisielewicz2} was not able to establish that \Equareffull{5093} is an Austin law, but did show that:
 
 \begin{theorem}[Equation 5093 has no non-trivial finite models]\lean{InfModel.Finite.Equation5093_implies_Equation2}\leanok\label{5093-nontrivial}\uses{eq5093, models-def} \Equaref{5093} has no non-trivial finite models.
 \end{theorem}
@@ -75,6 +75,8 @@ An open question is whether \Equareffull{5093} is an Austin law.  We have the fo
 \begin{proof} \leanok From \Equaref{5093} we see that the map $w \mapsto y \op w$ is onto, hence injective in a finite model.  Using this injectivity four times in \Equaref{5093}, we see that $z \op y$ does not depend on $z$, hence the expression
 $x \op (z \op y)$ does not depend on $x$.  By \Equaref{5093} again, this means that $x$ does not depend on $x$, which is absurd in a non-trivial model.
 \end{proof}
+
+It is \href{https://leanprover.zulipchat.com/#narrow/channel/458659-Equational/topic/A.20countably.20infinite.20model.20of.20Equation.205093/near/614739017}{now known} that \Equaref{5093} is an Austin law.
 
 The following result was established in \cite{austin_finite}:
 
