@@ -4,8 +4,9 @@ import Mathlib.Data.Fintype.Card
 /-!
 # Equation 677: Blueprint Lemmas
 
-Formalizes lemmas from Chapter 13 of the ETP blueprint for the open
-implication Equation 677 → Equation 255 on finite magmas.
+Formalizes lemmas from Chapter 13 of the ETP blueprint studying the implication
+Equation 677 → Equation 255 on finite magmas. There now exists a finite counterexample to
+this implication.
 
 * Lemma 13.1(i): Left multiplication is bijective (`eq677_leftMul_surj`, `eq677_leftMul_inj`)
 * Lemma 13.1(ii): Fixer uniqueness (`eq677_fixer_unique`)

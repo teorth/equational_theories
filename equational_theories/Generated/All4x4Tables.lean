@@ -938,3 +938,4 @@ import equational_theories.Generated.All4x4Tables.Refutation936
 import equational_theories.Generated.All4x4Tables.Refutation937
 import equational_theories.Generated.All4x4Tables.Refutation938
 import equational_theories.Generated.All4x4Tables.Refutation939
+import equational_theories.Generated.All4x4Tables.Refutation940
