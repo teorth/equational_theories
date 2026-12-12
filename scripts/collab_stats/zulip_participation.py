@@ -10,7 +10,8 @@ Output (in --outdir):
 
 People are keyed by Zulip sender_id; bot accounts (common.ZULIP_BOTS) are excluded.
 In a segment: poster = >= 1 message; active3 = >= 3 messages; new = first message ever falls in it.
-reactors = humans who reacted to a message *sent* in the segment (reactions carry no timestamp).
+reactors = humans who reacted to a message *sent* in the segment (reactions carry no timestamp);
+bot accounts are recognised by the sender_id of their own messages.
 """
 import argparse
 import bisect
@@ -19,6 +20,7 @@ import csv
 import datetime as dt
 import json
 import os
+import statistics
 
 from common import (
     MAIN_END,
@@ -58,7 +60,7 @@ def summarize(msgs, first_seg_of):
     spans = sorted((last_d[p] - first_d[p]).days for p in per_person)
     weeks_active = sorted(len(w) for w in weeks_of.values())
     in_these = {(m["_week"], m["_part"]) for m in msgs}
-    median = lambda xs: xs[len(xs) // 2] if xs else 0
+    median = lambda xs: statistics.median(xs) if xs else 0
     return {
         "messages": len(msgs),
         "distinct_posters": len(per_person),
@@ -90,12 +92,13 @@ def main():
     args = ap.parse_args()
     os.makedirs(os.path.join(args.outdir, "private"), exist_ok=True)
 
-    msgs, n_bot = [], 0
+    msgs, n_bot, bot_ids = [], 0, set()
     with open(args.messages) as f:
         for line in f:
             m = json.loads(line)
             if m["sender_email"] in ZULIP_BOTS:
                 n_bot += 1
+                bot_ids.add(m["sender_id"])
                 continue
             d = dt.datetime.fromtimestamp(m["timestamp"], dt.UTC).date()
             m["_date"], m["_week"], m["_part"] = d, week_start(d), window_part(d)
@@ -118,7 +121,7 @@ def main():
     for wk, part, lo, hi in segs:
         sm = by_seg.get((wk, part), [])
         posters = collections.Counter(m["sender_id"] for m in sm)
-        reactors = {r["user_id"] for m in sm for r in m.get("reactions", [])}
+        reactors = {r["user_id"] for m in sm for r in m.get("reactions", [])} - bot_ids
         rows.append({
             "iso_week": iso_week_label(wk), "week_start": wk.isoformat(),
             "seg_start": lo.isoformat(), "seg_end": hi.isoformat(), "days": (hi - lo).days + 1,

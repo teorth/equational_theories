@@ -65,8 +65,8 @@ def main():
     last_readme = max(D(r["date"]) for r in readme)
     open_pts = sorted([(D(r["date"]), int(r["open"])) for r in readme] +
                       [(D(r["date"]), int(r["general_open"])) for r in series if D(r["date"]) > last_readme])
-    # unconjectured count: README gives it only for Oct 8 (732 of the 941 open)
-    unconj_pts = sorted([(D("2024-10-08"), 732)] +
+    # unconjectured count: the README gives it for Oct 8 only (inputs CSV, column unconjectured)
+    unconj_pts = sorted([(D(r["date"]), int(r["unconjectured"])) for r in readme if r["unconjectured"]] +
                         [(D(r["date"]), int(r["general_conj_no_conjecture"])) for r in series
                          if D(r["date"]) > last_readme])
 

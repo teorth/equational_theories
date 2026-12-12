@@ -11,7 +11,7 @@ and the response to referee item R1.15.
 | `fetch_github.py` | Downloads issues, pull requests, comments, review comments, and events of `teorth/equational_theories` (needs `gh auth`). |
 | `zulip_participation.py` | Weekly participation on Zulip (Zulip only, no identity linking). |
 | `identity_resolution.py` | Links Zulip, GitHub, and git identities into people; writes weekly counts by channel and window totals. |
-| `tao_log_dashboard.py` | Extracts the dashboard tables from Terence Tao's personal log on the repository wiki. Checks each general-graph table sums to 4694². |
+| `tao_log_dashboard.py` | Extracts the dashboard tables from Terence Tao's personal log on the repository wiki. Checks the general and finite tables sum to 4694², and each conjectured table sums to its open count. |
 | `bb5_index_series.py` | Undecided-machine counts of the BB(5) index repository over time (for comparison). |
 | `fig1_timeline.py` | Regenerates the participation and progress figure from aggregate data. |
 | `paper_numbers.py` | Computes every number quoted in the paper, checks its value against the wording, and checks that the wording is in `paper/project.tex` or `paper/referee reports/response.tex`. |
@@ -199,7 +199,8 @@ This writes `paper_numbers.json` in the working directory; the report is not com
   or wrote or co-wrote a commit (`common.DIRECT_KINDS`). Merges done by others and claim-bot assignments are
   recorded but are not activity. Commits are dated by author date.
 - **Bots** are excluded: the Zulip accounts in `common.ZULIP_BOTS`, GitHub accounts of type Bot or ending in
-  `[bot]`, and AI agents named in commit metadata.
+  `[bot]`, and the git emails in `common.GIT_BOTS` (GitHub web-flow and AI agents named in commit
+  metadata: Claude, Cursor, Aristotle).
 - **People** are linked across Zulip, GitHub, and git automatically only on strong evidence (see the docstring of
   `identity_resolution.py`), plus hand-reviewed links. The strict run uses only links marked certain; the
   optional `_probable` outputs also use probable ones, to show the range. The counts are approximate in both directions.

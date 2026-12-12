@@ -19,6 +19,7 @@ import json
 import re
 from pathlib import Path
 
+from bb5_index_series import SEED as BB5_SEED
 from common import MAIN_START, ZULIP_BOTS
 
 D = dt.date.fromisoformat
@@ -160,17 +161,19 @@ def main():
       "inputs/readme_dashboard_oct2024.csv")
     oct6 = int(readme["2024-10-06"]["open"])
     q("open_oct6", oct6, "about 1000 remained", 900 <= oct6 <= 1100, "inputs/readme_dashboard_oct2024.csv")
-    # Hard-coded, not computed: the README gives the unconjectured count only for Oct 8, and the
-    # dashboard series starts on Oct 9. The check confirms the phrase; the value is a recorded source.
-    q("unconjectured_oct8", 732, "fell from 732 on 8 October", True,
-      "README status line Oct 8 (docs/OLD_PROGRESS.md l.24)")
+    # The README gives the unconjectured count for Oct 8 only; the dashboard series starts on Oct 9.
+    # Check: the README value equals the Oct 9 dashboard value, and both match the wording.
+    unc_oct8 = int(readme["2024-10-08"]["unconjectured"])
+    unc_oct9 = int(next(r for r in series if r["date"] == "2024-10-09")["general_conj_no_conjecture"])
+    q("unconjectured_oct8", unc_oct8, "fell from 732 on 8 October", unc_oct8 == unc_oct9 == 732,
+      "inputs/readme_dashboard_oct2024.csv (Oct 8), equal to dashboard_series.csv (Oct 9)")
     zero_unconj = next(r["date"] for r in series if int(r["general_conj_no_conjecture"]) == 0)
     q("unconjectured_zero_date", zero_unconj, "to zero on 21 November 2024", zero_unconj == "2024-11-21",
       "dashboard_series.csv")
     zero_open = next(r["date"] for r in series if int(r["general_open"]) == 0)
     q("formal_zero_date", zero_open, "on 14 April 2025", zero_open == "2025-04-14", "dashboard_series.csv")
     final_phase = (D(zero_open) - D(zero_unconj)).days
-    q("final_formalization_days", final_phase, "over the next five months", 135 <= final_phase <= 165,
+    q("final_formalization_days", final_phase, "in the nearly five months that followed", 135 <= final_phase <= 152,
       "dashboard_series.csv, 21 Nov 2024 to 14 Apr 2025")
 
     # ---- long tail ----
@@ -184,16 +187,21 @@ def main():
     q("tail_days_informal", informal, "about 50 more days", 45 <= informal <= 55, "date arithmetic (47 days)")
     q("tail_days_formal", formal, "about 190 more days", 185 <= formal <= 195, "date arithmetic (191 days)")
     obs = [r for r in bb5 if r["status"] in ("index_version", "rollback")]
-    seed = 88_664_064
+    seed = BB5_SEED
     first_below = next(r["date"] for r in obs if int(r["undecided"]) / seed < 0.005)
     q("bb5_first_below_half_percent", first_below, "machines in April 2023", first_below[:7] == "2023-04",
       "bb5_undecided_series.csv (9 Apr 2023)")
-    # The seed count is a published constant (arXiv 2509.12337, Sec. 3); the check confirms the phrase only.
-    q("bb5_seed_database", seed, "88664064 machines", True, "arXiv 2509.12337 Sec. 3 (constant)")
+    # The seed count is a published constant (arXiv 2509.12337, Sec. 3), not derivable from the index repo:
+    # bb5_undecided_series.csv's fraction_decided is itself computed from this constant, so back-calculating
+    # it would be circular. It is imported from bb5_index_series.py so both scripts use one value; the check
+    # confirms the phrase only.
+    q("bb5_seed_database", seed, "88664064 machines", True,
+      "arXiv 2509.12337 Sec. 3 (constant, bb5_index_series.SEED)")
     months_after_launch = (D(first_below).year - 2022) * 12 + D(first_below).month - 3
     q("bb5_months_launch_to_threshold", months_after_launch, "about 13 months after launch",
       months_after_launch == 13, "launch month (March 2022) from arXiv 2509.12337 Sec. 1.1")
-    months_to_done = (2024 - D(first_below).year) * 12 + 7 - D(first_below).month
+    done = D(next(r["date"] for r in bb5 if r["status"] == "completion"))
+    months_to_done = (done.year - D(first_below).year) * 12 + done.month - D(first_below).month
     q("bb5_months_threshold_to_completion", months_to_done, "another 15 months later",
       months_to_done == 15, "completion row of bb5_undecided_series.csv")
 
@@ -225,7 +233,7 @@ def main():
     first = min(r["utc"][:10] for r in read_csv(stats / "private" / "events.csv") if r["person_id"] == pid)
     q("finder_new_to_project", first, "by a contributor new to the project", first == submitted,
       "private/events.csv: the finder's first event on Zulip, GitHub or git is the issue itself")
-    lo, hi = D(conj2) + dt.timedelta(days=4), D(submitted) - dt.timedelta(days=1)  # Dec 8 2024 .. Dec 6 2026
+    lo, hi = D("2024-12-08"), D(submitted) - dt.timedelta(days=1)  # thread window: 8 Dec 2024 .. day before #1538
     msgs, people = 0, set()
     with Path(args.zulip).open() as f:
         for line in f:

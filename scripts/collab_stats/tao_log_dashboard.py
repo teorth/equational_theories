@@ -9,8 +9,9 @@ Each entry has up to four 5-column tables, always in this order:
   general        proven:      expl_true, impl_true, expl_false, impl_false, open ("No proof")
   general_conj   conjectured: same four, then no_conjecture (open and not even conjectured)
   finite, finite_conj         the same two tables restricted to finite magmas (from Nov 19 2024)
-Validation: the general-graph tables (general, general_conj) must each sum to 4694^2 = 22,033,636
-(the dashboard counts the diagonal). The finite tables are written but not checked.
+Validation: the general and finite proven tables must each sum to 4694^2 = 22,033,636 (the dashboard
+counts the diagonal). Each conjectured table covers only the unresolved implications, so general_conj_total
+must equal general_open and finite_conj_total must equal finite_open.
 """
 import argparse
 import csv
@@ -22,7 +23,7 @@ TOTAL = 4694 ** 2
 MONTHS = {m: i for i, m in enumerate(["Jan", "Feb", "Mar", "Apr", "May", "Jun",
                                       "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], 1)}
 HEADING = re.compile(r"^#+\s*Day\s+(\d+)\s*\(([^)]*)\)", re.MULTILINE)
-TABLE = re.compile(r"(?:^\|.*\|\s*\n){3,}", re.MULTILINE)
+TABLE = re.compile(r"(?:^\|.*\|[ \t]*\n){3,}", re.MULTILINE)   # [ \t], not \s: a blank line must end a table
 RULE = re.compile(r"^\|[\s\-|:]+\|$")
 NAMES = ["general", "general_conj", "finite", "finite_conj"]
 
@@ -73,7 +74,7 @@ def main():
     output CSV path).
 
     Raises:
-        SystemExit: If a general-graph table does not sum to 4694 squared.
+        SystemExit: If a proven total is not 4694 squared, or a conjectured total is not the open count.
     """
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("log", help="path to Terence-Tao's-personal-log.md")
@@ -94,8 +95,13 @@ def main():
             for key, x in zip(["expl_true", "impl_true", "expl_false", "impl_false", last], values):
                 row[f"{name}_{key}"] = x
             row[f"{name}_total"] = sum(values)
-        if row["general_total"] != TOTAL:
-            bad.append((row["date"], row["general_total"]))
+        checks = {"general_total": TOTAL, "general_conj_total": row["general_open"]}
+        if "finite_total" in row:
+            checks["finite_total"] = TOTAL
+            checks["finite_conj_total"] = row["finite_open"]
+        for key, want in checks.items():
+            if row.get(key) != want:   # a missing table is reported, not a KeyError
+                bad.append((row["date"], key, row.get(key), want))
         rows.append(row)
     fields = sorted({f for r in rows for f in r}, key=lambda f: (f not in ("day", "date", "n_tables"), f))
     with Path(args.out).open("w", newline="") as f:
@@ -104,8 +110,8 @@ def main():
         w.writerows(rows)
     print(f"{len(heads)} day headings, {len(rows)} with dashboard tables -> {args.out}", flush=True)
     if bad:
-        raise SystemExit(f"general-graph tables not summing to {TOTAL}: {bad}")
-    print(f"validated: all {len(rows)} general-graph tables sum to {TOTAL}", flush=True)
+        raise SystemExit(f"dashboard totals inconsistent (date, key, got, want): {bad}")
+    print(f"validated: {len(rows)} rows; proven totals = {TOTAL}; conjectured totals = open counts", flush=True)
 
 
 if __name__ == "__main__":

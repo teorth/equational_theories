@@ -68,4 +68,5 @@ paper/referee reports/report*
 # Collaboration statistics: local working data
 /github_20??-??-??/
 /equational_messages*.jsonl*
+/collab_stats/
 /scripts/collab_stats/**/private/

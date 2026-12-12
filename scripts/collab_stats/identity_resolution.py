@@ -25,7 +25,7 @@ Linking rules. Only strong evidence merges identities automatically:
   manual_<confidence>  a row of --overrides with confidence >= --min-confidence
 Weak evidence goes to identity_candidates.csv only: similar names, Zulip posts announcing someone's PRs.
 
-"Active" = a direct action (common.DIRECT_KINDS). Commits are dated by AUTHOR date (when written);
+"Active" = a direct action (common.DIRECT_KINDS). Commits are dated by author date;
 the commit date (when merged) is kept in the event's ref.
 """
 import argparse
@@ -40,6 +40,8 @@ from pathlib import Path
 
 from common import (
     DIRECT_KINDS,
+    GIT_AI_AGENTS,
+    GIT_BOTS,
     MAIN_END,
     MAIN_START,
     ZULIP_BOTS,
@@ -303,9 +305,12 @@ def main():
 
     git_names = collections.defaultdict(set)              # normalized name -> emails
     email_display = collections.defaultdict(collections.Counter)  # email -> raw names used
+    agents_seen = set()                                   # AI-agent emails met (and excluded) in git
     for c in commits:
         for name, email in [(c["name"], c["email"])] + c["coauthors"]:
-            if "[bot]" in name or "[bot]" in email or email == "noreply@github.com":
+            if email in GIT_AI_AGENTS:
+                agents_seen.add(email)
+            if "[bot]" in name or "[bot]" in email or email in GIT_BOTS:
                 continue
             uf.add(f"e:{email}")
             email_display[email][name] += 1
@@ -573,7 +578,7 @@ def main():
                     "git_commits": len(commits), "git_first_parent": len(first_parent)},
         "min_confidence_for_manual_merges": args.min_confidence,
         "persons_total": len(humans),
-        "nonhuman_accounts_excluded": len(nonhuman_pids),
+        "nonhuman_accounts_excluded": len(nonhuman_pids) + len(agents_seen),   # overrides + common.GIT_AI_AGENTS
         "persons_by_link": collections.Counter(",".join(p["reasons"]) or "single_source" for p in humans),
         "persons_by_sources": collections.Counter(
             "+".join(s for s, k in (("zulip", p["zulip"]), ("github", p["gh"]),

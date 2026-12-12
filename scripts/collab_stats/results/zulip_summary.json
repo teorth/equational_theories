@@ -35,8 +35,8 @@
     "top5_share": 0.5049,
     "top10_share": 0.6646,
     "gini_messages": 0.7379,
-    "median_weeks_active": 2,
-    "median_span_days_first_to_last": 68
+    "median_weeks_active": 2.0,
+    "median_span_days_first_to_last": 53.5
   },
   "all": {
     "messages": 13350,
@@ -51,8 +51,8 @@
     "top5_share": 0.4638,
     "top10_share": 0.6318,
     "gini_messages": 0.8322,
-    "median_weeks_active": 2,
-    "median_span_days_first_to_last": 17
+    "median_weeks_active": 2.0,
+    "median_span_days_first_to_last": 16.5
   },
   "main_peak_segment_by_posters": {
     "iso_week": "2024-W40",

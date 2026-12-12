@@ -18,6 +18,15 @@ ZULIP_BOTS = frozenset({
     "kim-morrison-claude-code-bot@leanprover.zulipchat.com",
 })
 
+# Git author / co-author emails excluded as non-human: GitHub's web-flow address and AI agents
+# named in commit metadata (author or Co-authored-by trailer). Names containing "[bot]" are also skipped.
+GIT_AI_AGENTS = frozenset({
+    "noreply@anthropic.com",            # Claude (all model-name variants)
+    "cursoragent@cursor.com",           # Cursor
+    "aristotle-harmonic@harmonic.fun",  # Aristotle (Harmonic)
+})
+GIT_BOTS = GIT_AI_AGENTS | {"noreply@github.com"}
+
 # Kinds of recorded event that count as a person being "active": their own direct actions.
 # Recorded but NOT activity: "pr_merged" (credited to the PR author when someone else merges)
 # and "task_assigned" (performed by the claim bot).
