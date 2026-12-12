@@ -1,0 +1,6 @@
+# Extra packages for scripts/collab_stats, on top of teorth/equational_theories' requirements.txt
+# (Python 3.11, numpy 2.1.2, ...). Install both:
+#   pip install -r requirements.txt -r scripts/collab_stats/requirements-collab.txt
+# Only fetch_zulip.py needs zulip and only fig1_timeline.py needs matplotlib; every other step is stdlib.
+matplotlib==3.9.2
+zulip==0.9.0

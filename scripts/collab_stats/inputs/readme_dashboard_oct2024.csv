@@ -1,0 +1,6 @@
+date,expl_true,impl_true,expl_false,impl_false,open,approximate,source
+2024-10-04,29248,7063191,605854,13243426,1120090,1,"docs/OLD_PROGRESS.md l.20 (README status line); total 22,061,809 = inflated, fixed on Oct 6"
+2024-10-05,31023,8151818,581166,13268299,29503,1,"docs/OLD_PROGRESS.md l.21; total inflated as above"
+2024-10-06,31019,8147260,582094,13272262,1001,0,"docs/OLD_PROGRESS.md l.22; after accounting fix, total = 4694^2"
+2024-10-07,31019,8147260,582096,13272262,999,0,"docs/OLD_PROGRESS.md l.23"
+2024-10-08,31019,8147260,582132,13272284,941,0,"docs/OLD_PROGRESS.md l.24; 732 of the 941 not even conjectured"

@@ -1,0 +1,16 @@
+datetime,date,undecided,fraction_decided,status,source,note
+2022-04-01T10:04:42+01:00,2022-04-01,3575540,0.959673,index_version,bbchallenge-undecided-index@1b53b3c0f7,Cyclers + Translated cyclers are decided
+2022-04-01T19:51:29+01:00,2022-04-01,3574222,0.959688,index_version,bbchallenge-undecided-index@64e2b0c488,1318 more translated cyclers
+2022-05-13T11:50:21+01:00,2022-05-13,1330882,0.98499,index_version,bbchallenge-undecided-index@3901708d0f,"Debugged backward reasoning has been applied: 2,243,340 machines were decided. Remaining 1,330,882."
+2022-06-04T18:41:03+02:00,2022-06-04,0,,not_an_observation,bbchallenge-undecided-index@10c2fa4cdd,rolling back
+2022-06-04T17:51:05+01:00,2022-06-04,3574222,0.959688,rollback,bbchallenge-undecided-index@8deedbe8f9,"Rolling back: debugged decider for Backward Reasoning was still bugged as pointed out by Shawn Ligocki, https://discuss.bbchallenge.org/t/skelet-10-backtracking"
+2022-06-04T20:44:59+01:00,2022-06-04,1538612,0.982647,index_version,bbchallenge-undecided-index@80318b311a,Applying the yet again debugged backward reasonning algorithm
+2022-06-26T15:09:49+01:00,2022-06-26,3574222,0.959688,rollback,bbchallenge-undecided-index@af57e39083,"Un-applying the latest backward reasoning code because of a bug found by @lijil, https://github.com/bbchallenge/bbchallenge-deciders/tree/debug-backward-reasoni"
+2022-06-27T15:30:13+01:00,2022-06-27,1538612,0.982647,index_version,bbchallenge-undecided-index@363aa417ed,"After resolving @lijil bug, undecided index is unchanged"
+2022-10-02T18:51:31+01:00,2022-10-02,3574222,0.959688,rollback,bbchallenge-undecided-index@91c7226c09,New bug found in backward reasoning by @TonyG https://discuss.bbchallenge.org/t/decider-backward-reasoning/35/11 hence results are un-applied.
+2022-10-09T20:10:40+02:00,2022-10-09,1538624,0.982647,index_version,bbchallenge-undecided-index@a76a51fa78,"Backward resoning debugged, c.f. bbchallenge-deciders 7e7117a0bd2c3e17de5d8eb4edb629c203c8df78"
+2022-12-25T10:00:53+01:00,2022-12-25,535816,0.993957,index_version,bbchallenge-undecided-index@e73c4df229,"Halting segment, max segment size 13 (distance to end 6)"
+2022-12-25T10:52:44+01:00,2022-12-25,535801,0.993957,index_version,bbchallenge-undecided-index@55299f6960,"15 translated cyclers by TonyG (out of the 568 ones, only 15 were not already decided by BR and HS"
+2023-04-09T19:41:02+02:00,2023-04-09,32632,0.999632,index_version,bbchallenge-undecided-index@b360e4c189,Finite Automata Reduction (FAR) with max 6 DFA states
+2024-05-02T19:26:08+02:00,2024-05-02,2833,0.999968,index_version,bbchallenge-undecided-index@8987ec57d9,"Bouncers with 250k step limit, 50k macro step limit and 20 formula tape limite"
+2024-07-02,2024-07-02,0,1.0,completion,bbchallenge announcement (URL slug cited in arXiv 2509.12337 Sec. 1.1),Coq proof of BB(5) complete
