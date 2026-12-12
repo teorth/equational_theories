@@ -3,10 +3,10 @@
 
 For each quoted figure the script does two things:
   1. computes its value from the pipeline outputs, the transcribed inputs or the raw dumps, and checks
-     that the value is still consistent with the wording (e.g. "roughly 130" must lie in 125-140);
+     that the value is still consistent with the wording (e.g. "about 50 more days" must lie in 45-55);
   2. checks that the paper still contains the literal phrase that quotes it. The paper is read from
      --paper (the paper repository root): paper/project.tex and paper/referee reports/response.tex.
-     LaTeX markup is removed first (math $, {,}, \\num{}, \\sim, \\%), so "$10{,}800$" matches "10,800".
+     LaTeX markup is removed first (math $, {,}, \\num{}, \\sim, \\%), so "$10{,}800$" matches "10,800" and "\\num{10800}" matches "10800".
 
 Writes <statsdir>/paper_numbers.json: for each quoted figure, the value, the phrase, whether the phrase
 is in the paper, and where the value comes from. Exits non-zero if any check fails, so a rerun on changed
@@ -116,19 +116,19 @@ def main():
             failures.append(key + " (phrase not in paper)")
 
     # ---- participants (paper: "Participation and progress") ----
-    q("people_active", cs["people_any"], "roughly 130 people", 125 <= cs["people_any"] <= 140,
+    q("people_active", cs["people_any"], "135 people participated", cs["people_any"] == 135,
       "combined_summary.json")
     q("zulip_posters", cs["zulip"], "111 posted", cs["zulip"] == 111, "combined_summary.json")
-    q("zulip_messages", zs["messages"], "about 10,800 messages", abs(zs["messages"] - 10800) <= 50,
+    q("zulip_messages", zs["messages"], "about 10800 messages", abs(zs["messages"] - 10800) <= 50,
       "zulip_summary.json")
-    q("code_people", cs["github_or_git"], "about 65 were active on GitHub or git",
-      60 <= cs["github_or_git"] <= 70, "combined_summary.json")
-    q("both_channels", cs["both"], "with about 40 doing both", 37 <= cs["both"] <= 44, "combined_summary.json")
+    q("code_people", cs["github_or_git"], "66 were active on GitHub or git",
+      cs["github_or_git"] == 66, "combined_summary.json")
+    q("both_channels", cs["both"], "with 42 doing both", cs["both"] == 42, "combined_summary.json")
     q("commit_authors", cs["commit_authors_incl_coauthors"], "52 authors or co-authors of commits",
       cs["commit_authors_incl_coauthors"] == 52, "combined_summary.json")
     q("merged_pr_authors", cs["pr_authors_merged"], "48 authors of merged pull requests",
       cs["pr_authors_merged"] == 48, "combined_summary.json")
-    q("top10_share", zs["top10_share"], "about two thirds of the messages", 0.62 <= zs["top10_share"] <= 0.70,
+    q("top10_share", zs["top10_share"], "wrote two thirds of the messages", 0.62 <= zs["top10_share"] <= 0.70,
       "zulip_summary.json")
     q("median_weeks_active", zs["median_weeks_active"], "posted in only two weeks",
       zs["median_weeks_active"] == 2, "zulip_summary.json")
@@ -142,16 +142,16 @@ def main():
     q("active_first_four_days", first4, "There were 55 participants in the first four days", first4 == 55,
       "combined_weekly.csv, 26-29 Sep segment")
     early_nov = cum_by["2024-10-28"]
-    q("cumulative_by_early_november", early_nov, "about 110 had joined by early November 2024",
-      105 <= early_nov <= 112, "combined_weekly.csv, cumulative new_any through week of 28 Oct-3 Nov")
+    q("cumulative_by_early_november", early_nov, "109 had joined by early November 2024",
+      early_nov == 109, "combined_weekly.csv, cumulative new_any through week of 28 Oct-3 Nov")
     late_nov = int(by["2024-11-18"]["active_any"])
-    q("weekly_late_november", late_nov, "fell to about 25 by late November", 22 <= late_nov <= 28,
+    q("weekly_late_november", late_nov, "fell to 25 by late November", late_nov == 25,
       "combined_weekly.csv")
     jan = [int(r["active_any"]) for r in weekly if r["week_start"] >= "2025-01-06" and int(r["days"]) == 7]
     q("weekly_from_january_range", [min(jan), max(jan)], "ranged from 4 to 20 from January 2025 onwards",
       (min(jan), max(jan)) == (4, 20), "combined_weekly.csv, full weeks from 6 Jan 2025")
     oct8_w, nov18_w = int(by["2024-10-07"]["active_any"]), late_nov
-    q("participation_halved_oct_to_nov", [oct8_w, nov18_w], "weekly participation roughly halved",
+    q("participation_halved_oct_to_nov", [oct8_w, nov18_w], "weekly participation halved",
       0.4 <= nov18_w / oct8_w <= 0.65, "combined_weekly.csv, weeks of 7 Oct and 18 Nov")
 
     # ---- resolution of the graph ----
@@ -181,8 +181,8 @@ def main():
     q("day_of_99_5", day, "within nine days of the launch", day == 9, "date arithmetic (5 Oct 2024)")
     informal = (D(zero_unconj) - D("2024-10-05")).days
     formal = (D(zero_open) - D("2024-10-05")).days
-    q("tail_days_informal", informal, "~50 days", 45 <= informal <= 55, "date arithmetic (47 days)")
-    q("tail_days_formal", formal, "~200 days", 185 <= formal <= 215, "date arithmetic (191 days)")
+    q("tail_days_informal", informal, "about 50 more days", 45 <= informal <= 55, "date arithmetic (47 days)")
+    q("tail_days_formal", formal, "about 190 more days", 185 <= formal <= 195, "date arithmetic (191 days)")
     obs = [r for r in bb5 if r["status"] in ("index_version", "rollback")]
     seed = 88_664_064
     first_below = next(r["date"] for r in obs if int(r["undecided"]) / seed < 0.005)
@@ -191,10 +191,10 @@ def main():
     # The seed count is a published constant (arXiv 2509.12337, Sec. 3); the check confirms the phrase only.
     q("bb5_seed_database", seed, "88664064 machines", True, "arXiv 2509.12337 Sec. 3 (constant)")
     months_after_launch = (D(first_below).year - 2022) * 12 + D(first_below).month - 3
-    q("bb5_months_launch_to_threshold", months_after_launch, "about thirteen months after launch",
+    q("bb5_months_launch_to_threshold", months_after_launch, "about 13 months after launch",
       months_after_launch == 13, "launch month (March 2022) from arXiv 2509.12337 Sec. 1.1")
     months_to_done = (2024 - D(first_below).year) * 12 + 7 - D(first_below).month
-    q("bb5_months_threshold_to_completion", months_to_done, "another fifteen months later",
+    q("bb5_months_threshold_to_completion", months_to_done, "another 15 months later",
       months_to_done == 15, "completion row of bb5_undecided_series.csv")
 
     # ---- finite case: 677 => 255 ----
