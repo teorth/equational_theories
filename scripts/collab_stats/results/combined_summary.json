@@ -1,0 +1,78 @@
+{
+  "sources": {
+    "zulip": "equational_messages_2026-12-12.jsonl",
+    "github": "github_2026-12-12",
+    "git_ref": "5701d2b31c520afb7a94e6baabaa8b892ec24c01",
+    "git_commits": 1811,
+    "git_first_parent": 1488
+  },
+  "min_confidence_for_manual_merges": "certain",
+  "persons_total": 189,
+  "nonhuman_accounts_excluded": 3,
+  "persons_by_link": {
+    "single_source": 75,
+    "name_exact,squash_pr": 18,
+    "zulip_visible_email": 37,
+    "name_exact,squash_pr,zulip_visible_email": 8,
+    "name_exact": 8,
+    "squash_pr": 4,
+    "gh_noreply,git_name,name_exact,squash_pr,zulip_visible_email": 1,
+    "gh_noreply,manual_certain,name_exact,squash_pr": 2,
+    "gh_noreply,name_exact,squash_pr": 10,
+    "name_exact,zulip_visible_email": 2,
+    "manual_certain,squash_pr": 1,
+    "git_name,name_exact,squash_pr": 5,
+    "gh_noreply,squash_pr": 4,
+    "gh_noreply,git_name,name_exact,squash_pr": 5,
+    "manual_certain": 2,
+    "gh_noreply,name_exact,squash_pr,zulip_visible_email": 2,
+    "gh_noreply,manual_certain,zulip_visible_email": 1,
+    "gh_noreply,manual_certain,squash_pr": 1,
+    "git_name,name_exact,squash_pr,zulip_visible_email": 1,
+    "gh_noreply,manual_certain,squash_pr,zulip_visible_email": 1,
+    "manual_certain,squash_pr,zulip_visible_email": 1
+  },
+  "persons_by_sources": {
+    "zulip": 85,
+    "github": 25,
+    "zulip+github+git": 44,
+    "github+git": 24,
+    "zulip+github": 8,
+    "git": 2,
+    "zulip+git": 1
+  },
+  "uncertain_candidates": 1,
+  "main_window": {
+    "people_any": 135,
+    "zulip": 111,
+    "github_or_git": 66,
+    "both": 42,
+    "zulip_only": 69,
+    "code_only": 24,
+    "commit_authors_incl_coauthors": 52,
+    "pr_authors_merged": 48,
+    "task_assignees": 35
+  },
+  "after_completion": {
+    "people_any": 99,
+    "zulip": 70,
+    "github_or_git": 64,
+    "both": 35,
+    "zulip_only": 35,
+    "code_only": 29,
+    "commit_authors_incl_coauthors": 45,
+    "pr_authors_merged": 46,
+    "task_assignees": 5
+  },
+  "all": {
+    "people_any": 185,
+    "zulip": 138,
+    "github_or_git": 99,
+    "both": 52,
+    "zulip_only": 86,
+    "code_only": 47,
+    "commit_authors_incl_coauthors": 71,
+    "pr_authors_merged": 68,
+    "task_assignees": 37
+  }
+}

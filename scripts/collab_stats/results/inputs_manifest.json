@@ -1,0 +1,37 @@
+{
+  "files": {
+    "equational_messages_2026-12-12.jsonl": {
+      "bytes": 69061926,
+      "sha256": "217ed02dec0741083728288d6240dc9e98f436039439c435004cb35b21bbe408"
+    },
+    "github_2026-12-12/MANIFEST.json": {
+      "bytes": 794,
+      "sha256": "86c26e4704f587b0d52e2c2c52a361cb6bdb820ef2d3eab9abeebcfd4993180c"
+    },
+    "github_2026-12-12/issue_comments.jsonl": {
+      "bytes": 3943060,
+      "sha256": "8561f68f968d5f73a3a10fa0ef299da55c609500bb7a8b009a59345dd1e9bc96"
+    },
+    "github_2026-12-12/issue_events.jsonl": {
+      "bytes": 50340109,
+      "sha256": "655da54bb94c496f68c6602abba78d98141493f376b1ffc1ff836e12c0b7c2d0"
+    },
+    "github_2026-12-12/issues_and_prs.jsonl": {
+      "bytes": 6816738,
+      "sha256": "7c35560437aaaca7ed83cace439dd5e7f86f451c11b5d72eda3b9e4a4b01dd13"
+    },
+    "github_2026-12-12/pr_review_comments.jsonl": {
+      "bytes": 3202318,
+      "sha256": "ee15bf9ce8663b0ba8198ba9e73660be97433924224c67c9b7520e0e0c891186"
+    },
+    "github_2026-12-12/pulls.jsonl": {
+      "bytes": 21344485,
+      "sha256": "6fa2de3f536b1c122095f9971e112d11c7cb37378ae652300a84d910a120d850"
+    }
+  },
+  "pinned_commits": {
+    "etp_repo": "5701d2b31c520afb7a94e6baabaa8b892ec24c01",
+    "wiki": "e4098bf657b42f96ca766fdbb14e58ef0adb15e8",
+    "bb5_index": "8987ec57d91477f56d21b0f6bbc2885d6ad9b0d3"
+  }
+}

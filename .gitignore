@@ -64,3 +64,9 @@ tools/fme/elm-stuff/
 ## Referee reports (kept out of the public repo at the editors' request;
 ## the response letter itself stays tracked)
 paper/referee reports/report*
+
+# Collaboration statistics: local working data
+/github_20??-??-??/
+/equational_messages*.jsonl*
+/collab_stats/
+/scripts/collab_stats/**/private/

@@ -1,0 +1,73 @@
+{
+  "source": "equational_messages_2026-12-12.jsonl",
+  "bot_messages_excluded": 115,
+  "main_window": [
+    "2024-09-26",
+    "2025-04-14"
+  ],
+  "week_convention": "ISO weeks (Monday start), UTC dates; weeks split at the main-window edges",
+  "main": {
+    "messages": 10795,
+    "distinct_posters": 111,
+    "new_posters_in_window": 111,
+    "calendar_weeks": 30,
+    "topics": 285,
+    "posters_with_1_message": 21,
+    "posters_with_10plus": 53,
+    "posters_with_100plus": 22,
+    "top1_share": 0.1742,
+    "top5_share": 0.5024,
+    "top10_share": 0.6748,
+    "gini_messages": 0.8242,
+    "median_weeks_active": 2,
+    "median_span_days_first_to_last": 10
+  },
+  "post": {
+    "messages": 2555,
+    "distinct_posters": 70,
+    "new_posters_in_window": 27,
+    "calendar_weeks": 87,
+    "topics": 81,
+    "posters_with_1_message": 13,
+    "posters_with_10plus": 32,
+    "posters_with_100plus": 6,
+    "top1_share": 0.1585,
+    "top5_share": 0.5049,
+    "top10_share": 0.6646,
+    "gini_messages": 0.7379,
+    "median_weeks_active": 2.0,
+    "median_span_days_first_to_last": 53.5
+  },
+  "all": {
+    "messages": 13350,
+    "distinct_posters": 138,
+    "new_posters_in_window": 138,
+    "calendar_weeks": 116,
+    "topics": 351,
+    "posters_with_1_message": 23,
+    "posters_with_10plus": 66,
+    "posters_with_100plus": 23,
+    "top1_share": 0.1545,
+    "top5_share": 0.4638,
+    "top10_share": 0.6318,
+    "gini_messages": 0.8322,
+    "median_weeks_active": 2.0,
+    "median_span_days_first_to_last": 16.5
+  },
+  "main_peak_segment_by_posters": {
+    "iso_week": "2024-W40",
+    "seg_start": "2024-09-30",
+    "seg_end": "2024-10-06",
+    "posters": 45,
+    "messages": 1856
+  },
+  "main_peak_segment_by_messages": {
+    "iso_week": "2024-W40",
+    "seg_start": "2024-09-30",
+    "seg_end": "2024-10-06",
+    "posters": 45,
+    "messages": 1856
+  },
+  "main_segments_with_zero_messages": 0,
+  "posters_first_seen_after_main_window": 27
+}
