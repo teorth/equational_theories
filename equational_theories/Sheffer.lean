@@ -186,7 +186,7 @@ A decoder proof of the implication from equation 321577 to equation 345169.
 The proof uses diagonal triangles and factor recognition before commutativity.
 -/
 
-namespace WolframDecoder
+namespace DecoderRecovery
 universe u
 
 variable {G : Type u} (op : G → G → G)
@@ -332,7 +332,7 @@ private theorem implies345169
     _ = (y ⋆ ((x ⋆ y) ⋆ y)) ⋆ (x ⋆ (y ⋆ z)) := by rw [c (y ⋆ z) x]
     _ = (y ⋆ ((x ⋆ y) ⋆ y)) ⋆ (x ⋆ (z ⋆ y)) := by rw [c y z]
 
-end WolframDecoder
+end DecoderRecovery
 
 /-- The four order-6 Sheffer axioms are equivalent: `Equation321577`, `Equation329857`, `Equation345169`, `Equation361729`. Here we state the minimal six implications, to and from `Equation321577`. -/
 @[equational_result]
@@ -341,7 +341,7 @@ conjecture Equation321577_implies_Equation329857 (G: Type*) [Magma G] (_ : Equat
 @[equational_result]
 theorem Equation321577_implies_Equation345169 (G : Type*) [Magma G]
     (h : Equation321577 G) : Equation345169 G :=
-  WolframDecoder.implies345169 (op := Magma.op) h
+  DecoderRecovery.implies345169 (op := Magma.op) h
 
 @[equational_result]
 conjecture Equation321577_implies_Equation361729 (G: Type*) [Magma G] (_ : Equation321577 G) : Equation361729 G
