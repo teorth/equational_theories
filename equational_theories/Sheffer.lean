@@ -4,6 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Cody Roux, Judah Towery
 -/
 import equational_theories.Generated.VampireProven.Sheffer
+import equational_theories.MagmaOp
 import equational_theories.ShefferAlgebra
 
 /-!
@@ -334,25 +335,80 @@ private theorem implies345169
 
 end DecoderRecovery
 
-/-- The four order-6 Sheffer axioms are equivalent: `Equation321577`, `Equation329857`, `Equation345169`, `Equation361729`. Here we state the minimal six implications, to and from `Equation321577`. -/
-@[equational_result]
-conjecture Equation321577_implies_Equation329857 (G: Type*) [Magma G] (_ : Equation321577 G) : Equation329857 G
-
 @[equational_result]
 theorem Equation321577_implies_Equation345169 (G : Type*) [Magma G]
     (h : Equation321577 G) : Equation345169 G :=
   DecoderRecovery.implies345169 (op := Magma.op) h
 
+namespace ShefferCluster
+private theorem to329857 (G : Type*) [Magma G] (h : Equation321577 G) :
+    Equation329857 G := by
+  have c := DecoderRecovery.commutative (op := Magma.op)
+    (fun a b c => (h c a b).symm)
+  intro x y z
+  calc
+    x = ((y ◇ z) ◇ x) ◇ (y ◇ ((y ◇ x) ◇ y)) := h x y z
+    _ = ((y ◇ z) ◇ x) ◇ (((y ◇ x) ◇ y) ◇ y) := by rw [c y ((y ◇ x) ◇ y)]
+    _ = ((y ◇ z) ◇ x) ◇ ((y ◇ (y ◇ x)) ◇ y) := by rw [c (y ◇ x) y]
+
+private theorem from345169 (G : Type*) [Magma G] (h : Equation345169 G) :
+    Equation321577 G := by
+  have c := Equation345169_implies_Comm G h
+  intro x y z
+  calc
+    x = (y ◇ ((x ◇ y) ◇ y)) ◇ (x ◇ (z ◇ y)) := h x y z
+    _ = (x ◇ (z ◇ y)) ◇ (y ◇ ((x ◇ y) ◇ y)) := c _ _
+    _ = ((z ◇ y) ◇ x) ◇ (y ◇ ((x ◇ y) ◇ y)) := by rw [c x (z ◇ y)]
+    _ = ((y ◇ z) ◇ x) ◇ (y ◇ ((x ◇ y) ◇ y)) := by rw [c z y]
+    _ = ((y ◇ z) ◇ x) ◇ (y ◇ ((y ◇ x) ◇ y)) := by rw [c x y]
+
+private theorem rotate345169 (G : Type*) [Magma G] (h : Equation345169 G) (c : ∀ a b : G, a ◇ b = b ◇ a) :
+    Equation361729 G := by
+  intro x y z
+  calc
+    x = (y ◇ ((x ◇ y) ◇ y)) ◇ (x ◇ (z ◇ y)) := h x y z
+    _ = (((x ◇ y) ◇ y) ◇ y) ◇ (x ◇ (z ◇ y)) := by rw [c y ((x ◇ y) ◇ y)]
+    _ = ((y ◇ (x ◇ y)) ◇ y) ◇ (x ◇ (z ◇ y)) := by rw [c (x ◇ y) y]
+
+private theorem to361729 (G : Type*) [Magma G] (h : Equation321577 G) :
+    Equation361729 G :=
+  rotate345169 G (Equation321577_implies_Equation345169 G h)
+    (DecoderRecovery.commutative (op := Magma.op) (fun a b c => (h c a b).symm))
+
+-- Passing to the opposite magma exchanges E321577 with E361729,
+-- and E345169 with E329857.
+private theorem from329857 (G : Type*) [Magma G] (h : Equation329857 G) :
+    Equation321577 G :=
+  let h' : Equation345169 (Op G) := h
+  show Equation361729 (Op G) from
+    rotate345169 (Op G) h' (Equation345169_implies_Comm (Op G) h')
+
+private theorem from361729 (G : Type*) [Magma G] (h : Equation361729 G) :
+    Equation321577 G :=
+  show Equation361729 (Op G) from
+    to361729 (Op G) (show Equation321577 (Op G) from h)
+
+end ShefferCluster
+
+/-- The four order-6 Sheffer axioms are equivalent: `Equation321577`, `Equation329857`, `Equation345169`, `Equation361729`. Here we state the minimal six implications, to and from `Equation321577`. -/
 @[equational_result]
-conjecture Equation321577_implies_Equation361729 (G: Type*) [Magma G] (_ : Equation321577 G) : Equation361729 G
+theorem Equation321577_implies_Equation329857 (G : Type*) [Magma G] (h : Equation321577 G) :
+    Equation329857 G := ShefferCluster.to329857 G h
 
 @[equational_result]
-conjecture Equation329857_implies_Equation321577 (G: Type*) [Magma G] (_ : Equation329857 G) : Equation321577 G
+theorem Equation321577_implies_Equation361729 (G : Type*) [Magma G] (h : Equation321577 G) :
+    Equation361729 G := ShefferCluster.to361729 G h
 
 @[equational_result]
-conjecture Equation345169_implies_Equation321577 (G: Type*) [Magma G] (_ : Equation345169 G) : Equation321577 G
+theorem Equation329857_implies_Equation321577 (G : Type*) [Magma G] (h : Equation329857 G) :
+    Equation321577 G := ShefferCluster.from329857 G h
 
 @[equational_result]
-conjecture Equation361729_implies_Equation321577 (G: Type*) [Magma G] (_ : Equation361729 G) : Equation321577 G
+theorem Equation345169_implies_Equation321577 (G : Type*) [Magma G] (h : Equation345169 G) :
+    Equation321577 G := ShefferCluster.from345169 G h
+
+@[equational_result]
+theorem Equation361729_implies_Equation321577 (G : Type*) [Magma G] (h : Equation361729 G) :
+    Equation321577 G := ShefferCluster.from361729 G h
 
 end Sheffer
