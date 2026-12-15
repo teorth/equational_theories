@@ -181,12 +181,167 @@ instance Equation345169_is_Boolean (G : Type*) [Magma G]
   let _ := Equation345169_is_Sheffer G h
   @ShefferToBooleanAlg G _
 
+/-!
+A decoder proof of the implication from equation 321577 to equation 345169.
+The proof uses diagonal triangles and factor recognition before commutativity.
+-/
+
+namespace WolframDecoder
+universe u
+
+variable {G : Type u} (op : G → G → G)
+local infixl:70 " ⋆ " => op
+
+private def diagonal (a : G) : G := a ⋆ a
+
+private def decode (a c : G) : G := a ⋆ ((a ⋆ c) ⋆ a)
+
+private abbrev Recovery : Prop :=
+  ∀ a b c : G, ((a ⋆ b) ⋆ c) ⋆ decode op a c = c
+
+variable {op}
+local notation "d" => diagonal op
+local notation "H" => decode op
+
+private theorem recoverAgain (w : Recovery op) (a b c : G) :
+    c ⋆ H (a ⋆ b) (H a c) = H a c := by
+  have h := w (a ⋆ b) c (H a c)
+  rw [w a b c] at h
+  exact h
+
+private theorem traceTriangle {u v z : G} (hu : u ⋆ v = z) (hv : v ⋆ z = u) :
+    H v z = u := by
+  unfold decode
+  rw [hv, hu, hv]
+
+private theorem rotateTriangle (w : Recovery op) {u v z : G}
+    (hu : u ⋆ v = z) (hv : v ⋆ z = u) :
+    (u ⋆ z) ⋆ u = z := by
+  have h := w v z z
+  rw [traceTriangle hu hv, hv] at h
+  exact h
+
+private theorem calibrateAt (w : Recovery op) (a k : G)
+    (hk : a ⋆ k = d a ⋆ a) : H a a = d a := by
+  have h := recoverAgain w a k a
+  have ht : H (d a ⋆ a) (H a a) = a :=
+    traceTriangle rfl (w a a a)
+  rw [hk, ht] at h
+  exact h.symm
+
+private theorem squareDecode (w : Recovery op) (a : G) : d (H a a) = a := by
+  let t := d a ⋆ a
+  let q := H a a
+  have ht : a ⋆ t = q := rfl
+  have hq : t ⋆ q = a := w a a a
+  have hs : (a ⋆ q) ⋆ a = q := rotateTriangle w ht hq
+  have h := w a q a
+  change ((a ⋆ q) ⋆ a) ⋆ q = a at h
+  rw [hs] at h
+  exact h
+
+private theorem calibrate (w : Recovery op) (a : G) : H a a = d a := by
+  let t := d a ⋆ a
+  let q := H a a
+  have ht : a ⋆ t = q := rfl
+  have hq : t ⋆ q = a := w a a a
+  have hs : (a ⋆ q) ⋆ a = q := rotateTriangle w ht hq
+  have hr : H a q = a ⋆ q := traceTriangle hs rfl
+  have hd : d q = a := squareDecode w a
+  have hk := recoverAgain w a q q
+  rw [hr, ← hd] at hk
+  -- Apply the row criterion at q: d(q) ⋆ q is in row q.
+  have hcal : H q q = d q := calibrateAt w q _ hk
+  have hback : H q q = a := hcal.trans hd
+  have h := squareDecode w q
+  rw [hback] at h
+  exact h.symm
+
+private theorem diagonalInvolution (w : Recovery op) (a : G) : d (d a) = a := by
+  have h := squareDecode w a
+  rw [calibrate w a] at h
+  exact h
+
+private theorem recognize (w : Recovery op) (a b : G) :
+    H (a ⋆ b) (d a) = a := by
+  let v := H (a ⋆ b) (d a)
+  have hv : a ⋆ v = d a := by
+    have h := recoverAgain w a b a
+    rw [calibrate w a] at h
+    exact h
+  have hdiag : H a v = d a := by
+    unfold decode
+    rw [hv]
+    exact calibrate w a
+  have h := recoverAgain w a b v
+  rw [hdiag] at h
+  have hs : d v = d a := h
+  exact (diagonalInvolution w v).symm.trans
+    ((congrArg d hs).trans (diagonalInvolution w a))
+
+private theorem rightDecode (w : Recovery op) (a b : G) : H a b = b ⋆ a := by
+  let r := (a ⋆ b) ⋆ a
+  let h := H a b
+  have hr : r ⋆ d a = a := by
+    have e := w a b a
+    rw [calibrate w a] at e
+    exact e
+  -- Recognition supplies a representative for r in row a.
+  let k := (a ⋆ d r) ⋆ a
+  have hk : a ⋆ k = r := by
+    have e := recognize w r (d a)
+    rw [hr] at e
+    exact e
+  have hfirst : (r ⋆ b) ⋆ h = b := by
+    have e := w a k b
+    rw [hk] at e
+    exact e
+  -- Recognition of the same entry via row a supplies the other return.
+  have hreturn : r ⋆ h = a := by
+    have e := recognize w a k
+    rw [hk] at e
+    unfold decode at e
+    rw [hr] at e
+    exact e
+  have hsecond : H r h = a := by
+    unfold decode
+    rw [hreturn]
+    exact hreturn
+  have e := w r b h
+  rw [hfirst, hsecond] at e
+  exact e.symm
+
+private theorem commutative
+    (w : ∀ a b c : G, ((a ⋆ b) ⋆ c) ⋆ (a ⋆ ((a ⋆ c) ⋆ a)) = c)
+    (a b : G) : a ⋆ b = b ⋆ a := by
+  have h := recognize w a b
+  rw [rightDecode w] at h
+  have e := w a a (a ⋆ b)
+  change (d a ⋆ (a ⋆ b)) ⋆ H a (a ⋆ b) = a ⋆ b at e
+  rw [h, rightDecode w a (a ⋆ b)] at e
+  exact e.symm.trans (rightDecode w a b)
+
+private theorem implies345169
+    (w : ∀ x y z : G, x = ((y ⋆ z) ⋆ x) ⋆ (y ⋆ ((y ⋆ x) ⋆ y)))
+    (x y z : G) : x = (y ⋆ ((x ⋆ y) ⋆ y)) ⋆ (x ⋆ (z ⋆ y)) := by
+  have c := commutative (op := op) (fun a b c => (w c a b).symm)
+  calc
+    x = ((y ⋆ z) ⋆ x) ⋆ (y ⋆ ((y ⋆ x) ⋆ y)) := w x y z
+    _ = (y ⋆ ((y ⋆ x) ⋆ y)) ⋆ ((y ⋆ z) ⋆ x) := c _ _
+    _ = (y ⋆ ((x ⋆ y) ⋆ y)) ⋆ ((y ⋆ z) ⋆ x) := by rw [c y x]
+    _ = (y ⋆ ((x ⋆ y) ⋆ y)) ⋆ (x ⋆ (y ⋆ z)) := by rw [c (y ⋆ z) x]
+    _ = (y ⋆ ((x ⋆ y) ⋆ y)) ⋆ (x ⋆ (z ⋆ y)) := by rw [c y z]
+
+end WolframDecoder
+
 /-- The four order-6 Sheffer axioms are equivalent: `Equation321577`, `Equation329857`, `Equation345169`, `Equation361729`. Here we state the minimal six implications, to and from `Equation321577`. -/
 @[equational_result]
 conjecture Equation321577_implies_Equation329857 (G: Type*) [Magma G] (_ : Equation321577 G) : Equation329857 G
 
 @[equational_result]
-conjecture Equation321577_implies_Equation345169 (G: Type*) [Magma G] (_ : Equation321577 G) : Equation345169 G
+theorem Equation321577_implies_Equation345169 (G : Type*) [Magma G]
+    (h : Equation321577 G) : Equation345169 G :=
+  WolframDecoder.implies345169 (op := Magma.op) h
 
 @[equational_result]
 conjecture Equation321577_implies_Equation361729 (G: Type*) [Magma G] (_ : Equation321577 G) : Equation361729 G
