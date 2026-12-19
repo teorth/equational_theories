@@ -150,11 +150,12 @@ is a relabeling of the commutative law \Cref{comm-law}. By the above lemma, rela
 
 Define the total order of a law $w \formaleq w'$ to be the sum of the orders of $w$ and $w'$.
 
-\begin{lemma}[Counting laws up to relabeling]\label{law-count}\uses{push}
+\begin{lemma}[Counting laws up to relabeling]\label{law-count}\lean{LawCounting.card_relabel}\leanok\uses{push}
   Up to relabeling, the number of laws $w \formaleq w'$ of total order $n$ is $C_{n+1} B_{n+2}$.
 \end{lemma}
 
 \begin{proof}
+  \leanok
   Follows from the properties of Catalan and Bell numbers.
 \end{proof}
 
@@ -168,7 +169,7 @@ $$ 2, 10, 75, 728, 8526, 115764, \dots$$
 
 Now we would also like to count laws up to relabeling and symmetry.
 
-\begin{lemma}[Counting laws up to relabeling and symmetry]\label{law-count-sym}\uses{push}
+\begin{lemma}[Counting laws up to relabeling and symmetry]\label{law-count-sym}\lean{LawCounting.card_unordered_odd, LawCounting.card_unordered_even}\leanok\uses{push}
   Up to relabeling and symmetry, the number of laws $w \formaleq w'$ of total order $n$ is
   $$ C_{n+1} B_{n+2}/2$$
   when $n$ is odd, and
@@ -177,6 +178,7 @@ Now we would also like to count laws up to relabeling and symmetry.
 \end{lemma}
 
 \begin{proof}
+  \leanok
   Elementary counting.
 \end{proof}
 
