@@ -605,7 +605,7 @@ function urlParams() {
     return params;
 }
 
-function loadGraphAndRender(jsondata) {
+function loadGraphAndRender(jsondata, updateHistory = true) {
     arr = jsondata["rle_encoded_array"]
     equiv = jsondata["equivalence_classes"]
 
@@ -617,14 +617,14 @@ function loadGraphAndRender(jsondata) {
 
     let params = urlParams();
     if (params.equation) {
-        renderImplications(params.equation - 1);
+        renderImplications(params.equation - 1, updateHistory);
         showPage('detailPage');
         requestIdleCallback(() => {
             initializeEquationList();
         })
     } else {
         initializeEquationList();
-        renderEquationList();
+        renderEquationList('index', 'asc', updateHistory);
     }
 }
 
@@ -685,7 +685,7 @@ treatConjectedAsUnknownList.addEventListener('change', () => {
     renderEquationList();
 });
 
-function loadAndDisplayGraph(file) {
+function loadAndDisplayGraph(file, updateHistory = true) {
     return fetch(file)
         .then(async (response) => {
             if (!response.ok) {
@@ -695,7 +695,10 @@ function loadAndDisplayGraph(file) {
 
             const jsondata = await response.json();
 
-            loadGraphAndRender(jsondata)
+            // Ignore a response for a graph the user has since switched away from.
+            if ((file === 'finite_graph.json') !== isFiniteGraph) return;
+
+            loadGraphAndRender(jsondata, updateHistory)
         })
 }
 
@@ -747,7 +750,13 @@ if (showSporadicEquationsCheckbox) {
 // Re-render history entries without pushing a new entry or discarding Forward.
 function handleUrlChange() {
     let params = urlParams();
-    if (params.equation) {
+    const finite = params.finite !== undefined;
+    if (finite !== isFiniteGraph) {
+        // The history entry belongs to the other graph, so load it before rendering.
+        toggleFinite(finite);
+        if (!params.equation) showPage('listPage');
+        loadAndDisplayGraph(finite ? 'finite_graph.json' : 'graph.json', false).catch((e) => alert(e));
+    } else if (params.equation) {
         renderImplications(params.equation-1, false);
         showPage('detailPage');
     } else {
