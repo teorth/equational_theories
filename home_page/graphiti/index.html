@@ -1005,10 +1005,17 @@ digraph G {
         showVisibility("container");
       }
 
-      // On back button press.
+      // On back or forward button press, show what the new URL describes.
       window.addEventListener("popstate", function (event) {
-        hideVisibility("graph");
-        showVisibility("container");
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("render") && graph_json) {
+          hideVisibility("container");
+          renderGraph();
+        } else {
+          hideVisibility("graph");
+          hideVisibility("finiteGreenBand");
+          showVisibility("container");
+        }
       });
 
       fetchData(
